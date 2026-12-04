@@ -4,10 +4,10 @@ Entry for make.fun's bounty `u-quick-pika-95-7579-vibration-trend-classification
 
 `main.py` (Python 3.13, standard library only) reads one JSON line `{timestamps, values}` per case and writes
 `{label, onset_time}`. Labels: `sustained_rise`, `step_stable`, `spike_recovery`, `no_change`,
-`insufficient_data`, with the brief's rules A/B/C for short or sparse series.
+`insufficient_data`, with the brief's rules A, B and C for short or sparse series.
 
-Pipeline: floor/inactive separation, isolated-glitch removal, robust noise estimate (MAD of successive
-differences), change-point scan with the brief's confirmation spans, then a shape test (spike recovery,
-continuing rise, stable step) and an onset walk-back to the first departed reading.
+Pipeline: inactive-floor separation, isolated-glitch removal, a robust noise estimate from successive
+differences, a change-point scan limited by the brief's confirmation spans, then a shape test
+(spike recovery, continuing rise, persistent step) and an onset walk-back to the first departed reading.
 
-No network, no files outside the repository, deterministic.
+No network, no wall clock, no files outside the repository; two runs on the same input give the same answer.
